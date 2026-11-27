@@ -30,6 +30,11 @@ typedef enum {
     TOKEN_RBRACE
 } TokenType;
 
-
+typedef struct {
+    TokenType type;
+    char* lexeme;
+    int length;
+    int line;
+} Token;
 
 #endif 
