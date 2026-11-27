@@ -101,7 +101,7 @@ static TokenType check_keyword(const char* start, int length) {
 
 Token lexer_next_token(Lexer* lex) {
     skip_whitespace_and_comments(lex);
-    const char* start = lex->src[lex->pos];
+    const char* start = &lex->src[lex->pos];
     if(peek(lex) == '\0') {
         return create_token(lex, TOKEN_EOF, start, 0);
     }
