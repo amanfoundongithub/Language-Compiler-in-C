@@ -2,12 +2,13 @@
 #define TOKEN_H_
 
 typedef enum {
-    TOKEN_EOF,
+    TOKEN_EOF = 0,
 
-    TOKEN_INT_LTL,
+    TOKEN_INT,
     TOKEN_IDENT,
 
     TOKEN_LET,
+    TOKEN_DEF,
     TOKEN_RETURN,
     TOKEN_IF,
     TOKEN_ELSE,
@@ -27,7 +28,10 @@ typedef enum {
     TOKEN_LPAREN,
     TOKEN_RPAREN,
     TOKEN_LBRACE,
-    TOKEN_RBRACE
+    TOKEN_RBRACE,
+    TOKEN_COMMA,
+
+    TOKEN_UNKNOWN
 } TokenType;
 
 typedef struct {
