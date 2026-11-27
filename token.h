@@ -36,8 +36,8 @@ typedef enum {
 
 typedef struct {
     TokenType type;
-    char* lexeme;
-    int length;
+    const char *start; 
+    int length; 
     int line;
 } Token;
 
