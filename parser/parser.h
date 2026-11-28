@@ -3,14 +3,14 @@
  * construct an AST tree for processing and converting to assembly
  * code.
  * 
- * @version 1.3.0
+ * @version 1.3.1
  * @author amanfoundongithub
  */
 #ifndef PARSER_H_
 #define PARSER_H_
 
-#include "lexer/lexer.h"
-#include "ast/ast.h"
+#include "../lexer/lexer.h"
+#include "../ast/ast.h"
 
 typedef struct {
     Lexer* lexer;

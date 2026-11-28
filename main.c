@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "lexer/lexer.h"
-#include "parser.h"
+#include "parser/parser.h"
 #include "codegen.h"
 
 int main(int argc, char **argv)
