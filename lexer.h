@@ -11,7 +11,7 @@
 #ifndef LEXER_H_
 #define LEXER_H_
 
-#include "token.h"
+#include "token/token.h"
 
 typedef struct {
     const char* src;
