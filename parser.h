@@ -1,3 +1,11 @@
+/**
+ * Header file that contains declaration for the Program Parser to 
+ * construct an AST tree for processing and converting to assembly
+ * code.
+ * 
+ * @version 1.3.0
+ * @author amanfoundongithub
+ */
 #ifndef PARSER_H_
 #define PARSER_H_
 
