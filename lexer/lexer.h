@@ -5,13 +5,13 @@
  * 
  * 
  * @author amanfoundongithub
- * @version 1.2.0
+ * @version 1.2.1
  * 
  */
 #ifndef LEXER_H_
 #define LEXER_H_
 
-#include "token/token.h"
+#include "../token/token.h"
 
 typedef struct {
     const char* src;
