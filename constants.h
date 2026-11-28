@@ -8,9 +8,13 @@
 #define MAX_SIZE_OF_VAR_LIT 64
 #define MAX_PARAMS_OF_FUNC 8
 
-// Error strings
-#define OUT_OF_MEMORY_EXCEPTION_MESSAGE(func) "FATAL EXCEPTION during " func ": Out of Memory Error Encountered!!! Aborting.\n"
-#define MAX_VARIABLES_EXCEEDED_EXCEPTION_MESSAGE  "FATAL EXCEPTION during function declaration. Exceeded more than 8 variables!!! Aborting.\n"
+// Print error strings to stderr 
+
+#define PRINT_OUT_OF_MEMORY_EXCEPTION_MESSAGE(func) \
+    fprintf(stderr, "FATAL Error: [%s] Out of Memory Error Encountered!!!\n", (func))
+
+#define PRINT_MAX_VARIABLES_EXCEEDED_MESSAGE \
+    fprintf(stderr, "FATAL Error: Maximum variables for a function exceeded (%d)\n", MAX_PARAMS_OF_FUNC)
 
 #define PRINT_SYNTAX_ERROR_MESSAGE(line, msg, type) \
     fprintf(stderr, "Syntax Error [Line %d]: %s (got token type: %d)\n", (line), (msg), (type))
@@ -22,7 +26,7 @@
     fprintf(stderr, "Syntax Error [Line %d]: Expected '=' assignment after identifier '%.*s'\n", (line), (length), (start))
 
 #define PRINT_UNEXPECTED_STATEMENT_MESSAGE(line, type) \
-    fprint(stderr, "Syntax Error [Line %d]: Unexpected statement token %d\n", (line), (type))
+    fprintf(stderr, "Syntax Error [Line %d]: Unexpected statement token %d\n", (line), (type))
     
 
 #endif
