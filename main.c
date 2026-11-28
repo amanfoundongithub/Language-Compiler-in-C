@@ -1,16 +1,5 @@
-// main.c
 #include <stdio.h>
-#include "token.h"
-
-// Forward declaration from lexer.c
-typedef struct {
-    const char *src;
-    int pos;
-    int line;
-} Lexer;
-
-Lexer init_lexer(const char *source);
-Token lexer_next_token(Lexer *lex);
+#include "lexer.h"
 
 const char *token_name(TokenType type) {
     switch (type) {
@@ -53,7 +42,7 @@ int main(void) {
 
     printf("Source Code:\n%s\n---\nTokens:\n", code);
 
-    Lexer lex = init_lexer(code);
+    Lexer lex = new_lexer(code);
     Token token;
 
     do {
