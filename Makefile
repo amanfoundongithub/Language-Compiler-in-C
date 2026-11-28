@@ -7,11 +7,11 @@ LDFLAGS :=
 TARGET  := myc
 
 # Source Files and Object Files
-SRCS    := main.c lexer/lexer.c parser.c ast.c codegen.c token/token.c utils/utils.c
+SRCS    := main.c lexer/lexer.c parser.c ast/ast.c codegen.c token/token.c utils/utils.c
 OBJS    := $(SRCS:.c=.o)
 
 # Header Dependencies
-HDRS    := lexer/lexer.h parser.h ast.h codegen.h token/token.h utils/utils.h utils/constants.h
+HDRS    := lexer/lexer.h parser.h ast/ast.h codegen.h token/token.h utils/utils.h utils/constants.h
 
 # Default Rule: Build the compiler
 all: $(TARGET)
