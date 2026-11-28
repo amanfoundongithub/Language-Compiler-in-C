@@ -11,7 +11,7 @@ SRCS    := main.c lexer.c parser.c ast.c codegen.c token.c utils/utils.c
 OBJS    := $(SRCS:.c=.o)
 
 # Header Dependencies
-HDRS    := lexer.h parser.h ast.h codegen.h token.h utils/utils.h
+HDRS    := lexer.h parser.h ast.h codegen.h token.h utils/utils.h utils/constants.h
 
 # Default Rule: Build the compiler
 all: $(TARGET)
