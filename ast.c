@@ -43,6 +43,7 @@ ASTNode *ast_new_var_decl(const char *name, int name_len, ASTNode *init_expr) {
     ASTNode* node = alloc_node(AST_VAR_DECL);
     node->var_decl.init_expr = init_expr;
     add_trimmed_str(name, name_len, node->var_decl.name);
+    return node;
 }
 
 ASTNode *ast_new_return(ASTNode *expr) {
