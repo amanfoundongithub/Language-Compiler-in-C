@@ -3,8 +3,7 @@
  * The file is used and shared across the entire project so that token 
  * definition stays consistent across whole codebase. 
  * 
- * Contains definitions for TokenType and Token, along with a helper method
- * to construct a token for the lexer.
+ * Contains definitions for TokenType and Token for reference.
  * 
  * @author amanfoundongithub
  * @version 1.1.0
@@ -14,7 +13,8 @@
 #define TOKEN_H_
 
 /**
- * Defines different types of tokens available in our code base.
+ * Defines different types of tokens available in our code base. Use this reference 
+ * for capturing different types of token, and what lexus they need.
  */
 typedef enum {
     TOKEN_EOF = 0,
@@ -50,6 +50,9 @@ typedef enum {
     TOKEN_UNKNOWN
 } TokenType;
 
+/**
+ * Defines a token interface for our call stack.
+ */
 typedef struct {
     TokenType type;
     const char *start; 
