@@ -2,16 +2,9 @@
 #include <stdbool.h>
 #include <ctype.h>
 
-#include "token.h"
+#include "lexer.h"
 
-
-typedef struct {
-    const char* src;
-    int pos;
-    int line;
-} Lexer;
-
-Lexer init_lexer(const char* source) {
+Lexer new_lexer(const char* source) {
     Lexer lex;
     lex.src = source;
     lex.pos = 0;
