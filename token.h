@@ -6,7 +6,7 @@
  * Contains definitions for TokenType and Token for reference.
  * 
  * @author amanfoundongithub
- * @version 1.1.0
+ * @version 1.2.0
  * 
  */
 #ifndef TOKEN_H_
