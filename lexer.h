@@ -1,3 +1,13 @@
+/**
+ * This header file declares a Lexer, which destructs a code string
+ * into tokens. This file defines the Lexer data structure and some 
+ * functions to work on the Lexer.
+ * 
+ * 
+ * @author amanfoundongithub
+ * @version 1.2.0
+ * 
+ */
 #ifndef LEXER_H_
 #define LEXER_H_
 
@@ -14,7 +24,7 @@ typedef struct {
  * 
  * @param src String to be parsed
  */
-Lexer new_lexer(const char* src);
+Lexer lexer_init(const char* src);
 
 /**
  * Advances to next token for the given lexer, returning the
