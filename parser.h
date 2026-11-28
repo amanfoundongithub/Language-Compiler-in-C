@@ -9,7 +9,7 @@
 #ifndef PARSER_H_
 #define PARSER_H_
 
-#include "lexer.h"
+#include "lexer/lexer.h"
 #include "ast.h"
 
 typedef struct {
