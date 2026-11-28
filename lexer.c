@@ -32,7 +32,7 @@ static void skip_whitespace_and_comments(Lexer* lex) {
         if(is_whitespace_character(c)) {
             advance(lex);
         } else if(c == COMMENT_START && peek_next(lex) == COMMENT_START) {
-            while(is_end_of_line_or_str(peek(lex))) {
+            while(!is_end_of_line_or_str(peek(lex))) {
                 advance(lex);
             }
         } else {
@@ -102,5 +102,3 @@ Token lexer_next_token(Lexer* lex) {
             return construct_token(TOKEN_UNKNOWN, start, 1, lex->line);
     }
 }
-
-
