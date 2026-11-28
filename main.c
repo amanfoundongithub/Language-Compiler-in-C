@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "lexer/lexer.h"
 #include "parser/parser.h"
-#include "codegen.h"
+#include "codegen/codegen.h"
 
 int main(int argc, char **argv)
 {
