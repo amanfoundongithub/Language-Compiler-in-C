@@ -57,6 +57,20 @@ struct ASTNode {
     };
 };
 
+// Init AST Node based on the values we are getting
+ASTNode *ast_new_int(long value);
+ASTNode *ast_new_ident(const char *start, int length);
+ASTNode *ast_new_binary(TokenType op, ASTNode *left, ASTNode *right);
+ASTNode *ast_new_var_decl(const char *name, int name_len, ASTNode *init_expr);
+ASTNode *ast_new_return(ASTNode *expr);
+ASTNode *ast_new_block(void);
+ASTNode *ast_new_fn_decl(const char *name, int name_len, ASTNode *body);
+
+// Add statement
+void ast_block_add_stmt(ASTNode *block, ASTNode *stmt);
+
+// Debug function; will be removed in future
+void ast_print(ASTNode *node, int indent);
 
 
 #endif
