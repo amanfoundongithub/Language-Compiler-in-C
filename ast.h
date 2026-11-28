@@ -11,6 +11,8 @@ typedef enum {
     AST_VAR_DECL, // variable declaration
     AST_RETURN,   // return 
     AST_BLOCK,    // block
+    
+    AST_IF,       // Conditional if block
 
     AST_FN_DECL   // function declaration
 } ASTNodeType;
@@ -54,6 +56,12 @@ struct ASTNode {
             char name[64];
             ASTNode *body;
         } fn_decl;
+
+        struct {
+            ASTNode *cond;
+            ASTNode *then_branch;
+            ASTNode *else_branch;
+        } if_stmt;
     };
 };
 
@@ -65,6 +73,7 @@ ASTNode *ast_new_ident(const char *start, int length);
 ASTNode *ast_new_binary(TokenType op, ASTNode *left, ASTNode *right);
 ASTNode *ast_new_var_decl(const char *name, int name_len, ASTNode *init_expr);
 ASTNode *ast_new_return(ASTNode *expr);
+ASTNode *ast_new_if(ASTNode *cond, ASTNode *then_branch, ASTNode *else_branch);
 ASTNode *ast_new_block(void);
 ASTNode *ast_new_fn_decl(const char *name, int name_len, ASTNode *body);
 
