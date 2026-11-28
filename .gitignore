@@ -1,4 +1,6 @@
 mylang_*
 myc 
 program 
-out.s
+
+*.s
+*.o
