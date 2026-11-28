@@ -1,7 +1,7 @@
 #ifndef CODEGEN_H_
 #define CODEGEN_H_
 
-#include "ast.h"
+#include "ast/ast.h"
 
 typedef enum {
     TARGET_AUTO,
