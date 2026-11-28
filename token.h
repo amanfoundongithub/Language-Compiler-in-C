@@ -17,6 +17,7 @@
  * for capturing different types of token, and what lexus they need.
  */
 typedef enum {
+    
     TOKEN_EOF = 0,
 
     TOKEN_INT,
