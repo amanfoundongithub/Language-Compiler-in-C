@@ -14,7 +14,7 @@
 #define AST_H_
 
 #include "token.h"
-#include "constants.h"
+#include "utils/constants.h"
 
 typedef enum {
     // Top-Level
