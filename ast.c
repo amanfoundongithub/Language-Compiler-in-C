@@ -6,7 +6,7 @@
 static ASTNode *alloc_node(ASTNodeType type) {
     ASTNode *node = (ASTNode *)calloc(1, sizeof(ASTNode));
     if (!node) {
-        fprintf(stderr, OUT_OF_MEMORY_EXCEPTION_MESSAGE("AST Node Allocation"));
+        PRINT_OUT_OF_MEMORY_EXCEPTION_MESSAGE("AST Node Allocation");
         exit(EXIT_FAILURE);
     }
     node->type = type;
@@ -39,7 +39,7 @@ ASTNode *ast_new_fn_decl(const char *name, int name_len, ASTNode *body) {
 
 void ast_fn_add_param(ASTNode *fn, const char *name, int name_len) {
     if (fn->fn_decl.param_count >= MAX_PARAMS_OF_FUNC) {
-        fprintf(stderr, MAX_VARIABLES_EXCEEDED_EXCEPTION_MESSAGE);
+        PRINT_MAX_VARIABLES_EXCEEDED_MESSAGE;
         exit(EXIT_FAILURE);
     }
     set_dst_as_trimmed_src(name, fn->fn_decl.params[fn->fn_decl.param_count], name_len, MAX_SIZE_OF_VAR);
@@ -55,7 +55,7 @@ ASTNode *ast_new_call(const char *name, int name_len) {
 
 void ast_call_add_arg(ASTNode *call, ASTNode *arg) {
     if (call->call.arg_count >= MAX_PARAMS_OF_FUNC) {
-        fprintf(stderr, MAX_VARIABLES_EXCEEDED_EXCEPTION_MESSAGE);
+        PRINT_MAX_VARIABLES_EXCEEDED_MESSAGE;
         exit(EXIT_FAILURE);
     }
     call->call.args[call->call.arg_count++] = arg;
