@@ -2,7 +2,7 @@
 #include <ctype.h>
 
 #include "lexer.h"
-#include "utils/utils.h"
+#include "../utils/utils.h"
 
 static char peek(Lexer* lex) {
     return lex->src[lex->pos];
