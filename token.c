@@ -1,6 +1,7 @@
 #include "token.h"
+#include <string.h>
 
-static Token construct_token(TokenType type, const char *start, int length, int line) {
+Token construct_token(TokenType type, const char *start, int length, int line) {
     Token token;
     token.type = type;
     token.start = start;
@@ -9,7 +10,7 @@ static Token construct_token(TokenType type, const char *start, int length, int 
     return token;
 }
 
-static TokenType get_token_type_from_keyword(const char* start, int length) {
+TokenType get_token_type_from_keyword(const char* start, int length) {
     #define MATCH(kw, type) \
         if (length == strlen(kw) && strncmp(start, kw, length) == 0) return type;
     

@@ -6,7 +6,7 @@
  * Contains definitions for TokenType and Token for reference.
  * 
  * @author amanfoundongithub
- * @version 1.2.0
+ * @version 1.2.1
  * 
  */
 #ifndef TOKEN_H_
@@ -69,7 +69,7 @@ typedef struct {
  * @param length the length of the token
  * @param line the line at which the token is present.
  */
-static Token     construct_token(TokenType type, const char *start, int length, int line);
+Token     construct_token(TokenType type, const char *start, int length, int line);
 
 /**
  * Maps the keyword to the token type.
@@ -77,6 +77,6 @@ static Token     construct_token(TokenType type, const char *start, int length, 
  * @param start The start of the token string
  * @param length The length of the token
  */
-static TokenType get_token_type_from_keyword(const char* start, int length);
+TokenType get_token_type_from_keyword(const char* start, int length);
 
 #endif 
