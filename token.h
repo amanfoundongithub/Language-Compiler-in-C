@@ -61,4 +61,22 @@ typedef struct {
     int line;
 } Token;
 
+/**
+ * Constructs token from parameters from following parameter(s) list.
+ * 
+ * @param type The type of token
+ * @param start the start of the token
+ * @param length the length of the token
+ * @param line the line at which the token is present.
+ */
+static Token     construct_token(TokenType type, const char *start, int length, int line);
+
+/**
+ * Maps the keyword to the token type.
+ * 
+ * @param start The start of the token string
+ * @param length The length of the token
+ */
+static TokenType get_token_type_from_keyword(const char* start, int length);
+
 #endif 
