@@ -1,3 +1,12 @@
+/**
+ * 
+ * The header file contains utility constants and macros that allow
+ * for centralized handling of errors and value.
+ * 
+ * @version 1.4.0
+ * @author amanfoundongithub
+ * 
+ */
 #ifndef CONSTANTS_H_
 #define CONSTANTS_H_
 
@@ -8,7 +17,13 @@
 #define MAX_SIZE_OF_VAR_LIT 64
 #define MAX_PARAMS_OF_FUNC 8
 
-// Print error strings to stderr 
+/**
+ * 
+ * Printing all the errors to standard error outlook
+ * These macros allow for nice definitions and replace when the
+ * compiler complies.
+ * 
+ */
 
 #define PRINT_OUT_OF_MEMORY_EXCEPTION_MESSAGE(func) \
     fprintf(stderr, "FATAL Error: [%s] Out of Memory Error Encountered!!!\n", (func))
