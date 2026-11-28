@@ -1,6 +1,8 @@
 #ifndef CODEGEN_H_
 #define CODEGEN_H_
 
+#include "ast.h"
+
 typedef enum {
     TARGET_AUTO,
     TARGET_X86_LINUX,
@@ -8,5 +10,7 @@ typedef enum {
     TARGET_ARM,MACOS
 } TargetArch;
 
+void        gen_program(ASTNode* root, TargetArch target);
+const char* target_name(TargetArch target);
 
 #endif 
