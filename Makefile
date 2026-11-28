@@ -1,0 +1,37 @@
+# Compiler & Flags
+CC      := gcc
+CFLAGS  := -Wall -Wextra -std=c11 -O2
+LDFLAGS :=
+
+# Target Executable
+TARGET  := myc
+
+# Source Files and Object Files
+SRCS    := main.c lexer.c parser.c ast.c codegen.c token.c utils.c
+OBJS    := $(SRCS:.c=.o)
+
+# Header Dependencies
+HDRS    := lexer.h parser.h ast.h codegen.h token.h utils.h
+
+# Default Rule: Build the compiler
+all: $(TARGET)
+
+# Link the final compiler binary
+$(TARGET): $(OBJS)
+	$(CC) $(OBJS) -o $@ $(LDFLAGS)
+
+# Compile C source files into object files
+%.o: %.c $(HDRS)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Run an end-to-end test (compile source -> assemble with clang -> execute)
+test: $(TARGET)
+	./$(TARGET) > out.s
+	clang out.s -o program
+	./program
+
+# Clean build artifacts and compiler output
+clean:
+	rm -f $(OBJS) $(TARGET) program out.s mylang_lexer mylang_parser
+
+.PHONY: all clean test
