@@ -1,8 +1,11 @@
 // main.c
 #include <stdio.h>
+#include <stdlib.h>
+#include "token.h"
 #include "parser.h"
+#include "codegen.h"
 
-int main(void) {
+int main() {
     const char *code =
         "def main() {\n"
         "    let x = 5;\n"
@@ -10,13 +13,10 @@ int main(void) {
         "    return y;\n"
         "}\n";
 
-    printf("=== Input Code ===\n%s\n", code);
-
     Lexer lex = new_lexer(code);
-    ASTNode *program = parse_program(&lex);
+    ASTNode *ast = parse_program(&lex);
 
-    printf("=== Parsed Abstract Syntax Tree (AST) ===\n");
-    ast_print(program, 0);
+    gen_program(ast, TARGET_AUTO);
 
     return 0;
 }
