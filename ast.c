@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "ast.h"
-#include "utils.h"
+#include "utils/utils.h"
 
 static ASTNode *alloc_node(ASTNodeType type) {
     ASTNode *node = (ASTNode *)calloc(1, sizeof(ASTNode));
