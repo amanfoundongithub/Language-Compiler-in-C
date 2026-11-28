@@ -1,58 +1,22 @@
+// main.c
 #include <stdio.h>
-#include "lexer.h"
-
-const char *token_name(TokenType type) {
-    switch (type) {
-        case TOKEN_EOF:       return "EOF";
-        case TOKEN_IDENT:     return "IDENTIFIER";
-        case TOKEN_INT:       return "INT_LITERAL";
-        case TOKEN_LET:       return "KEYWORD_LET";
-        case TOKEN_DEF:       return "KEYWORD_DEF";
-        case TOKEN_RETURN:    return "KEYWORD_RETURN";
-        case TOKEN_IF:        return "KEYWORD_IF";
-        case TOKEN_ELSE:      return "KEYWORD_ELSE";
-        case TOKEN_WHILE:     return "KEYWORD_WHILE";
-        case TOKEN_PLUS:      return "+";
-        case TOKEN_MINUS:     return "-";
-        case TOKEN_STAR:      return "*";
-        case TOKEN_SLASH:     return "/";
-        case TOKEN_ASSIGN:    return "=";
-        case TOKEN_EQ:        return "==";
-        case TOKEN_NEQ:       return "!=";
-        case TOKEN_LT:        return "<";
-        case TOKEN_GT:        return ">";
-        case TOKEN_LPAREN:    return "(";
-        case TOKEN_RPAREN:    return ")";
-        case TOKEN_LBRACE:    return "{";
-        case TOKEN_RBRACE:    return "}";
-        case TOKEN_COMMA:     return ",";
-        case TOKEN_SEMICOLON: return ";";
-        default:              return "UNKNOWN";
-    }
-}
+#include "parser.h"
 
 int main(void) {
-    const char *code = 
-        "// A simple program\n"
+    const char *code =
         "def main() {\n"
         "    let x = 5;\n"
-        "    let y = x + 10;\n"
+        "    let y = x + 10 * 2;\n"
         "    return y;\n"
         "}\n";
 
-    printf("Source Code:\n%s\n---\nTokens:\n", code);
+    printf("=== Input Code ===\n%s\n", code);
 
     Lexer lex = new_lexer(code);
-    Token token;
+    ASTNode *program = parse_program(&lex);
 
-    do {
-        token = lexer_next_token(&lex);
-        printf("[Line %d] %-15s '%.*s'\n", 
-               token.line, 
-               token_name(token.type), 
-               token.length, 
-               token.start);
-    } while (token.type != TOKEN_EOF);
+    printf("=== Parsed Abstract Syntax Tree (AST) ===\n");
+    ast_print(program, 0);
 
     return 0;
 }
