@@ -57,6 +57,8 @@ struct ASTNode {
     };
 };
 
+#define MAX_LENGTH_OF_VARIABLE 63
+
 // Init AST Node based on the values we are getting
 ASTNode *ast_new_int(long value);
 ASTNode *ast_new_ident(const char *start, int length);
